@@ -4,6 +4,7 @@ import pygame
 from settings import FPS_VALUE, SCREEN_HEIGHT, SCREEN_WIDTH, GAME_NAME
 from states.main_menu import MainMenu
 from states.world_select import WorldSelect
+from states.playing import Playing
 
 
 class Game:
@@ -31,7 +32,7 @@ class Game:
             if result == "Quit":
                 running = False
             elif result == "SinglePlayer":
-                self.state = WorldSelect()
+                self.state = Playing()
                 
             self.state.update()
             self.state.draw(self.screen)
