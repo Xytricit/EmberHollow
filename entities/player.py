@@ -13,5 +13,7 @@ class Player:
         self.temperature = temperature
         self.rect = pygame.Rect(self.x,self.y,self.width,self.height)
 
-    def draw(self,screen):
-        pygame.draw.rect(screen, (255, 0, 0) ,self.rect)
+    def draw(self,screen,camera_offset=(0,0)):
+        offset_x, offset_y = camera_offset
+        screen_rect = self.rect.move(-offset_x, -offset_y)
+        pygame.draw.rect(screen, (255, 0, 0), screen_rect)

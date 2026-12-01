@@ -2,6 +2,8 @@ from states.state import State
 from world.tile import Tile
 from settings import TILE_SIZE
 from entities.player import Player
+from rendering.camera import Camera
+from rendering.renderer import Renderer
 import pygame
 
 terrain_grid = [
@@ -53,6 +55,8 @@ TERRAIN_PROPERTIES = {
 class Playing(State):
     def __init__(self):
         self.player = Player(500,500,40,80,3,100,20,20,37)
+        self.camera = Camera()
+        self.renderer = Renderer()
         self.tiles = []
         for row, terrain_row in enumerate(terrain_grid):
             for column, terrain in enumerate(terrain_row):
@@ -87,6 +91,5 @@ class Playing(State):
         self.player.rect.y = self.player.y
 
     def draw(self, screen):
-        for tile in self.tiles:
-            tile.draw(screen)
-        self.player.draw(screen)
+        camera_offset = self.camera.calculate_offset(self.player.rect.center)
+        self.renderer.draw_world(screen, self.tiles, self.player, camera_offset)
