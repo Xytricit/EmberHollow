@@ -1,25 +1,58 @@
 from states.state import State
 from world.tile import Tile
 from settings import TILE_SIZE
+from entities.player import Player
+import pygame
 
 terrain_grid = [
-    ["grass", "grass", "water", "water"],
-    ["grass", "sand",  "water", "water"],
-    ["grass", "sand",  "grass", "grass"],
-    ["rock",  "grass", "grass", "rock"]
+    [
+        "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass",
+        "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass",
+    ],
+    [
+        "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass",
+        "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass",
+    ],
+    [
+        "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass",
+        "sand", "sand", "sand", "sand", "grass", "grass", "grass", "grass",
+    ],
+    [
+        "grass", "grass", "grass", "grass", "grass", "grass", "grass", "sand",
+        "grass", "grass", "grass", "grass", "sand", "grass", "grass", "grass",
+    ],
+    [
+        "grass", "grass", "grass", "grass", "grass", "grass", "grass", "sand",
+        "grass", "grass", "grass", "grass", "sand", "grass", "grass", "grass",
+    ],
+    [
+        "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass",
+        "sand", "grass", "grass", "sand", "grass", "grass", "grass", "grass",
+    ],
+    [
+        "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass",
+        "grass", "sand", "sand", "grass", "grass", "grass", "grass", "grass",
+    ],
+    [
+        "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass",
+        "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass",
+    ],
+    [
+        "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass",
+        "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass",
+    ],
 ]
 
 
 TERRAIN_PROPERTIES = {
     "grass": (True, (34, 139, 34)),
     "sand": (True, (237, 201, 175)),
-    "water": (False, (30, 144, 255)),
-    "rock": (False, (105, 105, 105)),
 }
 
 
 class Playing(State):
     def __init__(self):
+        self.player = Player(500,500,40,80,3,100,20,20,37)
         self.tiles = []
         for row, terrain_row in enumerate(terrain_grid):
             for column, terrain in enumerate(terrain_row):
@@ -38,10 +71,22 @@ class Playing(State):
 
     def handle_events(self, events):
         pass
+                
 
     def update(self):
-        pass
+        keys = pygame.key.get_pressed()
+        if keys[pygame.K_a]:
+            self.player.x -= 1 * self.player.speed
+        if keys[pygame.K_s]:
+            self.player.y += 1 * self.player.speed
+        if keys[pygame.K_d]:
+            self.player.x += 1 * self.player.speed
+        if keys[pygame.K_w]:
+            self.player.y -= 1 * self.player.speed
+        self.player.rect.x = self.player.x
+        self.player.rect.y = self.player.y
 
     def draw(self, screen):
         for tile in self.tiles:
             tile.draw(screen)
+        self.player.draw(screen)
