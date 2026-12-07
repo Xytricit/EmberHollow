@@ -16,7 +16,7 @@ class Game:
         pygame.display.set_caption(GAME_NAME)
         self.clock = pygame.time.Clock()
         self.state = MainMenu()
-
+    #runs the game
     def run(self):
         running = True
         while running:
@@ -38,5 +38,4 @@ class Game:
             self.state.draw(self.screen)
             pygame.display.flip()
             self.clock.tick(FPS_VALUE)
-            print(self.clock.get_fps())
         pygame.quit()

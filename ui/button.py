@@ -10,12 +10,12 @@ class Button():
         self.button = pygame.Rect(self.x,self.y,self.width,self.height)
         self.font = pygame.font.Font(None,50)
         self.text = text
+        self.label = self.font.render(self.text, True , (255, 255, 255))
+        self.label_rect = self.label.get_rect(center=self.button.center)
 
     def draw(self, screen):
         pygame.draw.rect(screen, self.colour ,self.button)
-        label = self.font.render(self.text, True , (255, 255, 255))
-        label_rect = label.get_rect(center=self.button.center)
-        screen.blit(label,label_rect)
+        screen.blit(self.label,self.label_rect)
 
     def is_clicked(self,pos):
         return self.button.collidepoint(pos)
